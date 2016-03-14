@@ -39,7 +39,7 @@ Exceed max uploaded file size with maximizing value of
 ### How to build and deploy application to external Tomcat 
 
 ```
-clean install tomcat7:deploy
+mvn clean install tomcat7:deploy
 ```
 
 From pom.xml
