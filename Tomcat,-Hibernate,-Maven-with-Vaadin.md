@@ -65,6 +65,27 @@ From pom.xml
         </plugins>
 ```
 
+After deploy is app deployed to your external Tomcat instance.
+
+You can see
+
+```
+[INFO] --- tomcat7-maven-plugin:2.2:deploy (default-cli) @ Evidence ---
+[INFO] Deploying war to http://localhost:8080/Evidence-0.0.1-SNAPSHOT  
+Uploading: http://localhost:8080/manager/text/deploy?path=%2FEvidence-0.0.1-SNAPSHOT&update=true
+Uploaded: http://localhost:8080/manager/text/deploy?path=%2FEvidence-0.0.1-SNAPSHOT&update=true (53885 KB at 45781.3 KB/sec)
+
+[INFO] tomcatManager status code:200, ReasonPhrase:OK
+[INFO] OK - Deployed application at context path /Evidence-0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 46.692s
+[INFO] Finished at: Mon Mar 14 21:00:44 CET 2016
+[INFO] Final Memory: 20M/240M
+[INFO] ------------------------------------------------------------------------
+```
+
 ## Hibernate
 
 ### HibernateUtils.java
