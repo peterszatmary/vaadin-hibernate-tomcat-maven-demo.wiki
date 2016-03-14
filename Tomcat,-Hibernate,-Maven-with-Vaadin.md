@@ -29,7 +29,7 @@ add
 
 ### webapps/manager/WEB-INF/web.xml 
     
-Exceed max uploaded file size with maximizing value of 
+If application size is too big exceed maximum uploaded file size with maximizing value of 
 
 ```xml  
 <max-file-size>524288000</max-file-size>
