@@ -1,10 +1,13 @@
-Tomcat
+# Tomcat
 
 bin/startup.sh
 bin/shutdown.sh
 
 conf/tomcat-users.xml
 
+add
+
+```xml
   <role rolename="tomcat"/>
   <role rolename="admin"/>
   <role rolename="manager"/>
@@ -12,19 +15,22 @@ conf/tomcat-users.xml
   <role rolename="manager-gui"/>
   
   <user username="tomcat" password="tomcat" roles="tomcat,manager,manager-gui,manager-script,admin"/>
-
+```
 
 exceed max uploaded file size 
 
-webapps/manager/WEB-INF/web.xml 
-      
+# webapps/manager/WEB-INF/web.xml 
+    
+```xml  
 <max-file-size>524288000</max-file-size>
 <max-request-size>524288000</max-request-size> 
+```
 
 how to build and deploy application to tomcat 
 
 clean install tomcat7:deploy
 
+```xml
         <tomcat.version>8.0.32</tomcat.version>
         <tomcat.user>tomcat</tomcat.user>
         <tomcat.password>tomcat</tomcat.password>
@@ -43,13 +49,14 @@ clean install tomcat7:deploy
                 </configuration>
             </plugin>
         </plugins>
+```
+
+# Hibernate
+
+## HibernateUtils.java
 
 
-Hibernate
-
-HibernateUtils
-
-
+```java
 public class HibernateUtil {
 
 	private static final SessionFactory sessionFactory;
@@ -70,17 +77,18 @@ public class HibernateUtil {
 		return sessionFactory;
 	}
 }
+```
 
 src/main/resources/hibernate.cfg.xml
 
-
+```xml
 <!--?xml version="1.0" encoding="UTF-8"?-->  
   
 <hibernate-configuration>  
     <session-factory>  
         <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>  
         <property name="hibernate.connection.username">root</property>  
-        <property name="hibernate.connection.password">newlife</property>
+        <property name="hibernate.connection.password">pass</property>
         <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/evidence_db</property>
         <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>  
         <property name="show_sql">true</property>   
@@ -95,4 +103,4 @@ src/main/resources/hibernate.cfg.xml
          
     </session-factory>  
 </hibernate-configuration> 
-
+```
