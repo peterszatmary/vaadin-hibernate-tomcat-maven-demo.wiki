@@ -1,0 +1,98 @@
+Tomcat
+
+bin/startup.sh
+bin/shutdown.sh
+
+conf/tomcat-users.xml
+
+  <role rolename="tomcat"/>
+  <role rolename="admin"/>
+  <role rolename="manager"/>
+  <role rolename="manager-script"/>
+  <role rolename="manager-gui"/>
+  
+  <user username="tomcat" password="tomcat" roles="tomcat,manager,manager-gui,manager-script,admin"/>
+
+
+exceed max uploaded file size 
+
+webapps/manager/WEB-INF/web.xml 
+      
+<max-file-size>524288000</max-file-size>
+<max-request-size>524288000</max-request-size> 
+
+how to build and deploy application to tomcat 
+
+clean install tomcat7:deploy
+
+        <tomcat.version>8.0.32</tomcat.version>
+        <tomcat.user>tomcat</tomcat.user>
+        <tomcat.password>tomcat</tomcat.password>
+        <tomcat.url>http://localhost:8080/manager/text</tomcat.url>
+
+        <plugin>
+                <groupId>org.apache.tomcat.maven</groupId>
+                <artifactId>tomcat7-maven-plugin</artifactId>
+                <version>2.2</version>
+                <configuration>
+                    <url>${tomcat.url}</url>
+                    <username>${tomcat.user}</username>
+                    <password>${tomcat.password}</password>
+                    <update>true</update>
+                    <path>/${project.build.finalName}</path>
+                </configuration>
+            </plugin>
+        </plugins>
+
+
+Hibernate
+
+HibernateUtils
+
+
+public class HibernateUtil {
+
+	private static final SessionFactory sessionFactory;
+	//private static final ServiceRegistry serviceRegistry;
+
+	static {
+		try {
+			sessionFactory = new Configuration()
+					.configure("/hbnt/hibernate.cfg.xml")
+					.buildSessionFactory();
+		} catch (Exception e) {
+			System.err.println("Initial SessionFactory creation failed." + e);
+			throw new ExceptionInInitializerError(e);
+		}
+	}
+
+	public static SessionFactory getSessionFactory() {
+		return sessionFactory;
+	}
+}
+
+src/main/resources/hibernate.cfg.xml
+
+
+<!--?xml version="1.0" encoding="UTF-8"?-->  
+  
+<hibernate-configuration>  
+    <session-factory>  
+        <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>  
+        <property name="hibernate.connection.username">root</property>  
+        <property name="hibernate.connection.password">newlife</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/evidence_db</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>  
+        <property name="show_sql">true</property>   
+        <property name="connection.pool_size">5</property>
+        <property name="hibernate.current_session_context_class">thread</property>
+        <property name="hibernate.id.new_generator_mappings">false</property>
+
+        <!-- here all entities will come -->
+        <mapping class="core.db.entity.Office"/>
+        <mapping class="core.db.entity.User"/>
+        <mapping class="core.db.entity.Project"/>
+         
+    </session-factory>  
+</hibernate-configuration> 
+
