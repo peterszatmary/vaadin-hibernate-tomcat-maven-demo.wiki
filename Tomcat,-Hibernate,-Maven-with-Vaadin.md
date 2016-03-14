@@ -1,9 +1,17 @@
-# Tomcat
+# Tomcat, Hibernate, Maven with Vaadin
 
-bin/startup.sh
-bin/shutdown.sh
+## Tomcat
 
-conf/tomcat-users.xml
+project was used with external Tomcat
+
+* download tomcat
+* unzip tomcat
+* in tomcat path use **bin/startup.sh** or **bin/startup.bat**
+* in tomcat path use **bin/shutdown.sh** or **bin/shutdown.bat**
+
+
+
+### conf/tomcat-users.xml
 
 add
 
@@ -17,18 +25,24 @@ add
   <user username="tomcat" password="tomcat" roles="tomcat,manager,manager-gui,manager-script,admin"/>
 ```
 
-exceed max uploaded file size 
 
-# webapps/manager/WEB-INF/web.xml 
+
+### webapps/manager/WEB-INF/web.xml 
     
+Exceed max uploaded file size with maximizing value of 
+
 ```xml  
 <max-file-size>524288000</max-file-size>
 <max-request-size>524288000</max-request-size> 
 ```
 
-how to build and deploy application to tomcat 
+### How to build and deploy application to external Tomcat 
 
+```
 clean install tomcat7:deploy
+```
+
+From pom.xml
 
 ```xml
         <tomcat.version>8.0.32</tomcat.version>
@@ -51,9 +65,9 @@ clean install tomcat7:deploy
         </plugins>
 ```
 
-# Hibernate
+## Hibernate
 
-## HibernateUtils.java
+### HibernateUtils.java
 
 
 ```java
@@ -79,7 +93,9 @@ public class HibernateUtil {
 }
 ```
 
-src/main/resources/hibernate.cfg.xml
+### src/main/resources/hibernate.cfg.xml
+
+
 
 ```xml
 <!--?xml version="1.0" encoding="UTF-8"?-->  
