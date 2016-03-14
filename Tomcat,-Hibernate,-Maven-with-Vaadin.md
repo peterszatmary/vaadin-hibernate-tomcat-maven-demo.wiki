@@ -6,7 +6,7 @@ project was used with external Tomcat
 
 * download tomcat
 * unzip tomcat
-* in tomcat path use **bin/startup.sh** or **bin/startup.bat**
+* in tomcat path use **bin/startup.sh** or **bin/startup.bat** Tomcat have to run. Than you can use mvn.
 * in tomcat path use **bin/shutdown.sh** or **bin/shutdown.bat**
 
 
