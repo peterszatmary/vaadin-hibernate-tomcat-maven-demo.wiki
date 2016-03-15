@@ -18,7 +18,6 @@ add
 ```xml
   <role rolename="manager-script"/>
   <role rolename="manager-gui"/>
-  
   <user username="tomcat" password="tomcat" roles="manager-gui,manager-script"/>
 ```
 
