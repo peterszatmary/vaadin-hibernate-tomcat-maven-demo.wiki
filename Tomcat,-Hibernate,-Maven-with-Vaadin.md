@@ -16,13 +16,10 @@ project was used with external Tomcat
 add
 
 ```xml
-  <role rolename="tomcat"/>
-  <role rolename="admin"/>
-  <role rolename="manager"/>
   <role rolename="manager-script"/>
   <role rolename="manager-gui"/>
   
-  <user username="tomcat" password="tomcat" roles="tomcat,manager,manager-gui,manager-script,admin"/>
+  <user username="tomcat" password="tomcat" roles="manager-gui,manager-script"/>
 ```
 
 
