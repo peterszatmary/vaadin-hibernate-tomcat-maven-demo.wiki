@@ -142,9 +142,9 @@ public class HibernateUtil {
 </hibernate-configuration> 
 ```
 
-For project was used MySQL. Also downloaded and installed. Than hibernate.connection.password and hibernate.connection.user was set. 
+For project was used MySQL. Also downloaded and installed. Than hibernate.connection.password and hibernate.connection.user were set. 
 
-Database with tables was created with [database_evidence_ddl.sql](https://github.com/peterszatmary/vaadin-hibernate-tomcat-maven-demo/blob/master/src/main/resources/db/database_evidence_ddl.sql) like
+Database with tables was created with [database_evidence_ddl.sql](https://github.com/peterszatmary/vaadin-hibernate-tomcat-maven-demo/blob/master/src/main/resources/db/database_evidence_ddl.sql) with
 
 ```
 source {path_to_ddl}
