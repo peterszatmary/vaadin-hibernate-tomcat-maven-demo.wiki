@@ -115,7 +115,7 @@ public class HibernateUtil {
 
 
 ```xml
-<!--?xml version="1.0" encoding="UTF-8"?-->  
+<?xml version="1.0" encoding="UTF-8"?>  
   
 <hibernate-configuration>  
     <session-factory>  
@@ -145,3 +145,99 @@ Database with tables was created with [database_evidence_ddl.sql](https://github
 ```
 source {path_to_ddl}
 ```
+
+
+
+## Testing
+
+Tests are made with H2 in memory with Hibernate. Database schema is created automatically from JPA entities before test run.
+
+### TestHibernateUtils.java
+
+```java
+package core;
+
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+public class TestHibernateUtil {
+
+	private static final SessionFactory sessionFactory;
+	//private static final ServiceRegistry serviceRegistry;
+
+	static {
+		try {
+			sessionFactory = new Configuration()
+					.configure("test-hibernate.cfg.xml")
+					.buildSessionFactory();
+		} catch (Exception e) {
+			System.err.println("Initial SessionFactory creation failed." + e);
+			throw new ExceptionInInitializerError(e);
+		}
+	}
+
+	public static SessionFactory getSessionFactory() {
+		return sessionFactory;
+	}
+}
+```
+
+### src/test/resources/test-hibernate.cfg.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>  
+  
+<hibernate-configuration>  
+    <session-factory>  
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <property name="hibernate.connection.username">sa</property>
+        <property name="hibernate.connection.password"></property>
+        <property name="hibernate.connection.url">jdbc:h2:mem:test</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.H2Dialect</property>
+        <property name="show_sql">true</property>   
+        <property name="connection.pool_size">5</property>
+        <property name="hibernate.current_session_context_class">thread</property>
+        <property name="hibernate.id.new_generator_mappings">false</property>
+        <property name="hibernate.hbm2ddl.auto">create</property><!-- creates schema every time from entities -->
+
+        <!-- here all entities will come -->
+        <mapping class="core.db.entity.Office"/>
+        <mapping class="core.db.entity.User"/>
+        <mapping class="core.db.entity.Project"/>
+    </session-factory>  
+</hibernate-configuration> 
+```
+
+### DummyTest.java
+
+```java
+package dummy;
+
+import core.TestHibernateUtil;
+import core.db.entity.Office;
+import org.hibernate.Session;
+import org.junit.Test;
+
+import java.util.logging.Logger;
+
+public class DummyTest {
+
+    private static Logger logger = Logger.getLogger("Test");
+
+    @Test
+    public void test() {
+        logger.info("Open session");
+        Session session = TestHibernateUtil.getSessionFactory().openSession();
+        Office office = new Office();
+        office.setName("New york");
+        session.save(office);
+        logger.info("Here we are before close()");
+        session.close();
+        logger.info("Here we are after close()");
+    }
+}
+```
+
+
+
+
