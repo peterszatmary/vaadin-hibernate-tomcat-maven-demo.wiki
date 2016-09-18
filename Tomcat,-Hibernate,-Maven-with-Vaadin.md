@@ -128,7 +128,7 @@ public class HibernateUtil {
         <property name="connection.pool_size">5</property>
         <property name="hibernate.current_session_context_class">thread</property>
         <property name="hibernate.id.new_generator_mappings">false</property>
-        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+        <property name="hibernate.hbm2ddl.auto">create</property>
 
         <!-- here all entities will come -->
         <mapping class="core.db.entity.Office"/>
