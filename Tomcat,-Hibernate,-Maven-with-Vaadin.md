@@ -208,15 +208,6 @@ public class TestHibernateUtil {
 ### UserDaoImplTest.java
 
 ```java
-package dummy;
-
-import core.TestHibernateUtil;
-import core.db.entity.Office;
-import org.hibernate.Session;
-import org.junit.Test;
-
-import java.util.logging.Logger;
-
 public class UserDaoImplTest {
 
 	private static final Logger logger = Logger.getLogger(UserDaoImplTest.class.getCanonicalName());
