@@ -128,7 +128,7 @@ public class HibernateUtil {
         <property name="connection.pool_size">5</property>
         <property name="hibernate.current_session_context_class">thread</property>
         <property name="hibernate.id.new_generator_mappings">false</property>
-        <property name="hibernate.hbm2ddl.auto">create</property>
+        <property name="hibernate.hbm2ddl.auto">create-drop</property>
 
         <!-- here all entities will come -->
         <mapping class="core.db.entity.Office"/>
@@ -141,7 +141,7 @@ public class HibernateUtil {
 
 For project was used MySQL. Also downloaded and installed. Than hibernate.connection.password and hibernate.connection.user were set. 
 
-Database with tables was created automatically when application starts with **hibernate.hbm2ddl.auto** property in hibernate.cfg.xml.
+Database should be created manually. Tables are created automatically when application starts with **hibernate.hbm2ddl.auto** property in hibernate.cfg.xml.
 
 
 
