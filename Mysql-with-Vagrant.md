@@ -10,6 +10,7 @@ You need download Alex Dislers [Mysql-vagrant](https://github.com/AlexDisler/mys
 - $$ mysql -u root -p
 - $$ create database <name_of_your_db>
 - $$ use <name_of_your_db>
+```
 
 
 Also change your hibernate.cfg.xml configuration.
