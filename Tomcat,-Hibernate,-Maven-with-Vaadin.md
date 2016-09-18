@@ -145,6 +145,10 @@ Database should be created manually. Tables are created automatically when appli
 
 
 
+If you like to use Vagrant here is wiki page [how run Mysql with Vagrant for this application](https://github.com/peterszatmary/vaadin-hibernate-tomcat-maven-demo/wiki/Mysql-with-Vagrant).
+
+
+
 ## Testing
 
 Tests are made with H2 in memory with Hibernate. Database schema is created automatically from JPA entities before test run.
