@@ -17,9 +17,9 @@ Also change your hibernate.cfg.xml configuration.
 
 Namely 
 
-- **hibernate.connection.username** to root
-- **hibernate.connection.password** to root 
-- **hibernate.connection.url** to jdbc:mysql://33.33.33.1/`<name_of_your_db>`
+- **hibernate.connection.username** to `root`
+- **hibernate.connection.password** to `root`
+- **hibernate.connection.url** to `jdbc:mysql://33.33.33.1/<name_of_your_db>`
 
 
 See whole configuration file.
