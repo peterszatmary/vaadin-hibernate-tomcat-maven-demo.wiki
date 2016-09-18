@@ -205,7 +205,7 @@ public class TestHibernateUtil {
 </hibernate-configuration> 
 ```
 
-### DummyTest.java
+### UserDaoImplTest.java
 
 ```java
 package dummy;
@@ -217,20 +217,30 @@ import org.junit.Test;
 
 import java.util.logging.Logger;
 
-public class DummyTest {
+public class UserDaoImplTest {
 
-    private static Logger logger = Logger.getLogger("Test");
+	private static final Logger logger = Logger.getLogger(UserDaoImplTest.class.getCanonicalName());
+	private static SessionFactory sessionFactory;
+	private UserDao userDao;
 
-    @Test
-    public void test() {
-        logger.info("Open session");
-        Session session = TestHibernateUtil.getSessionFactory().openSession();
-        Office office = new Office();
-        office.setName("New york");
-        session.save(office);
-        logger.info("Here we are before close()");
-        session.close();
-        logger.info("Here we are after close()");
-    }
+	@After
+	public void after() {
+		logger.info("Cleaning started");
+		userDao.deleteAll();
+	}
+
+	@Before
+	public void before() {
+		sessionFactory = TestHibernateUtil.getSessionFactory();
+		userDao = new UserDaoImpl(sessionFactory);
+	}
+
+	@Test
+	public void testCreate() {
+		Long countBefore = userDao.countAll();
+		userDao.create(getUser(1));
+		Long countAfter = userDao.countAll();
+		Assert.assertThat(countBefore + 1, IsEqual.equalTo(countAfter));
+	}
 }
 ```
