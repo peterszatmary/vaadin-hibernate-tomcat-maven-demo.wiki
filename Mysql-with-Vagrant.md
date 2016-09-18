@@ -42,6 +42,7 @@ See whole configuration file.
 		<!-- here all entities will come -->
 		<mapping class="core.db.entity.Office"/>
 		<mapping class="core.db.entity.User"/>
-		<mapping class="core.db.entity.Project"/></session-factory>
+		<mapping class="core.db.entity.Project"/>
+</session-factory>
 </hibernate-configuration> 
 ```
