@@ -37,7 +37,7 @@ See whole configuration file.
 		<property name="show_sql">true</property>
 		<property name="connection.pool_size">5</property>
 		<property name="hibernate.id.new_generator_mappings">false</property>
-		<property name="hibernate.hbm2ddl.auto">create-drop</property><!-- creates schema from entities each app deploy  -->
+		<property name="hibernate.hbm2ddl.auto">create</property><!-- creates schema from entities each app deploy  -->
 
 		<!-- here all entities will come -->
 		<mapping class="core.db.entity.Office"/>
