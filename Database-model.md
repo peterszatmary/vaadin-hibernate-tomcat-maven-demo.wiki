@@ -1,6 +1,7 @@
 # Database model
 
 
+## Cardinality
 ```sql
      
                            +-------------+
@@ -17,7 +18,7 @@
 
 ```
 
-
+##  Tables
 ```sql
 mysql> show tables;
 +-----------------------+
@@ -33,7 +34,7 @@ mysql> show tables;
 
 
 
-
+## Table office
 ```sql
 mysql> describe office;
 +-------+--------------+------+-----+---------+----------------+
@@ -44,6 +45,7 @@ mysql> describe office;
 +-------+--------------+------+-----+---------+----------------+
 ```
 
+## Table project
 ```sql
 mysql> describe project;
 +---------------+--------------+------+-----+---------+----------------+
@@ -62,6 +64,7 @@ mysql> describe project;
 
 ```
 
+## Table user_project
 ```sql
 mysql> describe user_project;
 +------------+------------+------+-----+---------+-------+
