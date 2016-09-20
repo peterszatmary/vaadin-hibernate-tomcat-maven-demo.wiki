@@ -2,6 +2,23 @@
 
 
 ```sql
+     
++-------------+
+| project     |
++-------------+
+       |
+       |
+       | N:N
+       |
+       |
++-------------+     N:1    +-------------+
+| user        |------------| office      |
++-------------+            +-------------+
+
+```
+
+
+```sql
 mysql> show tables;
 +-----------------------+
 | Tables_in_evidence_db |
@@ -9,8 +26,13 @@ mysql> show tables;
 | office                |
 | project               |
 | user                  |
+| user_project          |
 +-----------------------+
+
 ```
+
+
+
 
 ```sql
 mysql> describe office;
@@ -37,24 +59,17 @@ mysql> describe project;
 | forExternal   | varchar(255) | YES  |     | NULL    |                |
 | forInternal   | varchar(255) | YES  |     | NULL    |                |
 +---------------+--------------+------+-----+---------+----------------+
-```
 
+```
 
 ```sql
-mysql> describe user;
-+----------------+--------------+------+-----+---------+----------------+
-| Field          | Type         | Null | Key | Default | Extra          |
-+----------------+--------------+------+-----+---------+----------------+
-| id             | bigint(20)   | NO   | PRI | NULL    | auto_increment |
-| country        | varchar(255) | YES  |     | NULL    |                |
-| street         | varchar(255) | YES  |     | NULL    |                |
-| zipcode        | varchar(255) | YES  |     | NULL    |                |
-| contract_end   | datetime     | YES  |     | NULL    |                |
-| contract_start | datetime     | YES  |     | NULL    |                |
-| contract_type  | varchar(255) | YES  |     | NULL    |                |
-| email          | varchar(255) | YES  |     | NULL    |                |
-| name           | varchar(255) | YES  |     | NULL    |                |
-| password       | varchar(255) | YES  |     | NULL    |                |
-| status         | int(11)      | YES  |     | NULL    |                |
-+----------------+--------------+------+-----+---------+----------------+
+mysql> describe user_project;
++------------+------------+------+-----+---------+-------+
+| Field      | Type       | Null | Key | Default | Extra |
++------------+------------+------+-----+---------+-------+
+| user_fk    | bigint(20) | NO   | PRI | NULL    |       |
+| project_fk | bigint(20) | NO   | PRI | NULL    |       |
++------------+------------+------+-----+---------+-------+
+
 ```
+
