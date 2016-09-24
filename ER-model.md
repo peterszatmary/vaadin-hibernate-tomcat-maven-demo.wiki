@@ -1,4 +1,4 @@
-# Database model
+# ER model
 
 
 ## Cardinality
