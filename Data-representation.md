@@ -1,7 +1,7 @@
-# ER model
+# Data representation
 
 
-## Cardinality
+## ER model
 ```sql
      
                            +-------------+
