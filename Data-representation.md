@@ -35,7 +35,7 @@ mysql> show tables;
 
 
 ## Table office
-```sql
+```
 mysql> describe office;
 +-------+--------------+------+-----+---------+----------------+
 | Field | Type         | Null | Key | Default | Extra          |
